@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系我们 - 聆氧</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 联系我们页面样式 */
+        .contact-section {
+            padding: 2rem 1rem;
+            background-color: #ffffff;
+        }
+        
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .contact-title {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: #2c5f2d;
+            text-align: center;
+        }
+        
+        .contact-content {
+            background-color: #f5f5dc;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background-color: #ffffff;
+            border-radius: 6px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact-icon {
+            font-size: 1.5rem;
+            margin-right: 1rem;
+            color: #2c5f2d;
+            min-width: 30px;
+        }
+        
+        .contact-info {
+            flex: 1;
+        }
+        
+        .contact-name {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 0.3rem;
+            color: #2c5f2d;
+        }
+        
+        .contact-phone {
+            font-size: 1rem;
+            color: #333;
+        }
+        
+        .contact-note {
+            margin-top: 2rem;
+            padding: 1rem;
+            background-color: #e8f5e8;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            color: #2c5f2d;
+            text-align: center;
+        }
+        
+        /* 响应式设计 */
+        @media (min-width: 768px) {
+            .contact-content {
+                padding: 3rem;
+            }
+            
+            .contact-item {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <h1>聆氧</h1>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="stays.html">目的地</a>
+                <a href="stories.html">旅居故事</a>
+                <a href="contact.html">联系我们</a>
+            </nav>
+            <button class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 联系我们内容 -->
+    <section class="contact-section">
+        <div class="contact-container">
+            <h2 class="contact-title">联系我们</h2>
+            <div class="contact-content">
+                <!-- 联系信息1 -->
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div class="contact-info">
+                        <div class="contact-name">杨琪</div>
+                        <div class="contact-phone">156****7033</div>
+                    </div>
+                </div>
+                
+                <!-- 联系信息2 -->
+                <div class="contact-item">
+                    <div class="contact-icon">📞</div>
+                    <div class="contact-info">
+                        <div class="contact-name">程鸣</div>
+                        <div class="contact-phone">138****0822</div>
+                    </div>
+                </div>
+                
+                <!-- 联系说明 -->
+                <div class="contact-note">
+                    如有任何问题或建议，欢迎随时联系我们，我们将竭诚为您服务！
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部导航栏 -->
+    <footer class="bottom-nav">
+        <div class="nav-item">
+            <a href="index.html">
+                <div class="nav-icon">🏠</div>
+                <span>首页</span>
+            </a>
+        </div>
+        <div class="nav-item">
+            <a href="stays.html">
+                <div class="nav-icon">🔍</div>
+                <span>发现</span>
+            </a>
+        </div>
+        <div class="nav-item">
+            <a href="#">
+                <div class="nav-icon">👤</div>
+                <span>我的</span>
+            </a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

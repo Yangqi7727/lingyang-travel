@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>民俗活动体验 - 聆氧</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 民俗活动页面样式 */
+        .folk-section {
+            padding: 2rem 1rem;
+            background-color: #ffffff;
+        }
+        
+        .folk-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .folk-title {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: #2c5f2d;
+            text-align: center;
+        }
+        
+        .folk-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        .folk-card {
+            background-color: #f5f5dc;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .folk-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .folk-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .folk-content {
+            padding: 1.5rem;
+        }
+        
+        .folk-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #2c5f2d;
+        }
+        
+        .folk-description {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            color: #666;
+        }
+        
+        .folk-price {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #2c5f2d;
+        }
+        
+        /* 响应式设计 */
+        @media (min-width: 768px) {
+            .folk-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .folk-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .folk-image {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <h1>聆氧</h1>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="stays.html">目的地</a>
+                <a href="activities.html">非遗体验</a>
+                <a href="#">联系我们</a>
+            </nav>
+            <button class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 民俗活动内容 -->
+    <section class="folk-section">
+        <div class="folk-container">
+            <h2 class="folk-title">民俗活动体验</h2>
+            <div class="folk-grid">
+                <!-- 民俗活动1 -->
+                <div class="folk-card" onclick="window.location.href='detail.html?id=4&type=activity'">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20traditional%20festival%20celebration&image_size=square" alt="传统节庆" class="folk-image">
+                    <div class="folk-content">
+                        <h3 class="folk-name">传统节庆</h3>
+                        <p class="folk-description">参与当地传统节日庆典，感受浓厚的民俗文化。</p>
+                        <p class="folk-price">¥298/人</p>
+                    </div>
+                </div>
+                
+                <!-- 民俗活动2 -->
+                <div class="folk-card" onclick="window.location.href='detail.html?id=5&type=activity'">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20traditional%20wedding%20ceremony&image_size=square" alt="传统婚礼" class="folk-image">
+                    <div class="folk-content">
+                        <h3 class="folk-name">传统婚礼</h3>
+                        <p class="folk-description">了解传统婚礼习俗，参与模拟婚礼仪式。</p>
+                        <p class="folk-price">¥198/人</p>
+                    </div>
+                </div>
+                
+                <!-- 民俗活动3 -->
+                <div class="folk-card" onclick="window.location.href='detail.html?id=6&type=activity'">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20traditional%20village%20life&image_size=square" alt="乡村生活" class="folk-image">
+                    <div class="folk-content">
+                        <h3 class="folk-name">乡村生活</h3>
+                        <p class="folk-description">体验传统乡村生活，参与农耕活动。</p>
+                        <p class="folk-price">¥158/人</p>
+                    </div>
+                </div>
+                
+                <!-- 民俗活动4 -->
+                <div class="folk-card" onclick="window.location.href='detail.html?id=4&type=activity'">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20traditional%20folk%20dance&image_size=square" alt="民间舞蹈" class="folk-image">
+                    <div class="folk-content">
+                        <h3 class="folk-name">民间舞蹈</h3>
+                        <p class="folk-description">学习传统民间舞蹈，感受民族文化魅力。</p>
+                        <p class="folk-price">¥128/人</p>
+                    </div>
+                </div>
+                
+                <!-- 民俗活动5 -->
+                <div class="folk-card" onclick="window.location.href='detail.html?id=5&type=activity'">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20traditional%20folk%20music&image_size=square" alt="民间音乐" class="folk-image">
+                    <div class="folk-content">
+                        <h3 class="folk-name">民间音乐</h3>
+                        <p class="folk-description">聆听民间音乐表演，学习传统乐器。</p>
+                        <p class="folk-price">¥138/人</p>
+                    </div>
+                </div>
+                
+                <!-- 民俗活动6 -->
+                <div class="folk-card" onclick="window.location.href='detail.html?id=6&type=activity'">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20traditional%20folk%20storytelling&image_size=square" alt="民间故事" class="folk-image">
+                    <div class="folk-content">
+                        <h3 class="folk-name">民间故事</h3>
+                        <p class="folk-description">听民间故事讲述，了解当地传说。</p>
+                        <p class="folk-price">¥98/人</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部导航栏 -->
+    <footer class="bottom-nav">
+        <div class="nav-item">
+            <a href="index.html">
+                <div class="nav-icon">🏠</div>
+                <span>首页</span>
+            </a>
+        </div>
+        <div class="nav-item">
+            <a href="stays.html">
+                <div class="nav-icon">🔍</div>
+                <span>发现</span>
+            </a>
+        </div>
+        <div class="nav-item">
+            <a href="#">
+                <div class="nav-icon">👤</div>
+                <span>我的</span>
+            </a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

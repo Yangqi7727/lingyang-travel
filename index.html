@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>聆氧 - 线上旅居服务平台</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <h1>聆氧</h1>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="stays.html">目的地</a>
+                <a href="stories.html">旅居故事</a>
+                <a href="contact.html">联系我们</a>
+            </nav>
+            <button class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 欢迎区域 -->
+    <section class="hero">
+        <div class="hero-container">
+            <h2>探索自然，享受旅居生活</h2>
+            <p>在山水之间，寻找心灵的宁静与归属感</p>
+            <button class="cta-button">立即探索</button>
+        </div>
+    </section>
+
+    <!-- 精选民宿 -->
+    <section class="section">
+        <div class="section-container">
+            <h2 class="section-title">精选民宿</h2>
+            <div class="horizontal-scroll">
+                <div class="scroll-card" onclick="window.location.href='detail.html?id=1&type=stay'">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20bamboo%20courtyard%20mountain%20view&image_size=square" alt="山景竹院" class="card-image">
+                    <h3 class="card-title">山景竹院</h3>
+                </div>
+                <div class="scroll-card" onclick="window.location.href='detail.html?id=2&type=stay'">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=ancient%20house%20by%20erhai%20lake&image_size=square" alt="洱海边老宅" class="card-image">
+                    <h3 class="card-title">洱海边老宅</h3>
+                </div>
+                <div class="scroll-card" onclick="window.location.href='detail.html?id=3&type=stay'">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=huizhou%20ancient%20residence%20traditional%20chinese%20architecture&image_size=square" alt="徽派古民居" class="card-image">
+                    <h3 class="card-title">徽派古民居</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 非遗体验 -->
+    <section class="section">
+        <div class="section-container">
+            <h2 class="section-title">非遗体验</h2>
+            <div class="horizontal-scroll">
+                <div class="scroll-card" onclick="window.location.href='detail.html?id=1&type=activity'">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20chinese%20paper%20making%20process&image_size=square" alt="古法造纸" class="card-image">
+                    <h3 class="card-title">古法造纸</h3>
+                </div>
+                <div class="scroll-card" onclick="window.location.href='detail.html?id=2&type=activity'">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20shadow%20puppet%20making&image_size=square" alt="皮影戏制作" class="card-image">
+                    <h3 class="card-title">皮影戏制作</h3>
+                </div>
+                <div class="scroll-card" onclick="window.location.href='detail.html?id=3&type=activity'">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=traditional%20tie-dye%20textile%20art&image_size=square" alt="扎染技艺" class="card-image">
+                    <h3 class="card-title">扎染技艺</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 特色活动 -->
+    <section class="section">
+        <div class="section-container">
+            <h2 class="section-title">特色活动</h2>
+            <div class="horizontal-scroll">
+                <div class="scroll-card" onclick="window.location.href='food.html'">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20traditional%20local%20cuisine%20dish&image_size=square" alt="特色美食品尝" class="card-image">
+                    <h3 class="card-title">特色美食品尝</h3>
+                </div>
+                <div class="scroll-card" onclick="window.location.href='folk.html'">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20traditional%20festival%20celebration&image_size=square" alt="民俗活动体验" class="card-image">
+                    <h3 class="card-title">民俗活动体验</h3>
+                </div>
+                <div class="scroll-card" onclick="window.location.href='social.html'">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=group%20social%20activities%20in%20traditional%20village&image_size=square" alt="社交活动" class="card-image">
+                    <h3 class="card-title">社交活动</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部导航栏 -->
+    <footer class="bottom-nav">
+        <div class="nav-item">
+            <a href="index.html">
+                <div class="nav-icon">🏠</div>
+                <span>首页</span>
+            </a>
+        </div>
+        <div class="nav-item">
+            <a href="stays.html">
+                <div class="nav-icon">🔍</div>
+                <span>发现</span>
+            </a>
+        </div>
+        <div class="nav-item">
+            <a href="#">
+                <div class="nav-icon">👤</div>
+                <span>我的</span>
+            </a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

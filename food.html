@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>特色美食品尝 - 聆氧</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 特色美食页面样式 */
+        .food-section {
+            padding: 2rem 1rem;
+            background-color: #ffffff;
+        }
+        
+        .food-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .food-title {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: #2c5f2d;
+            text-align: center;
+        }
+        
+        .food-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        .food-card {
+            background-color: #f5f5dc;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .food-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .food-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .food-content {
+            padding: 1.5rem;
+        }
+        
+        .food-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #2c5f2d;
+        }
+        
+        .food-description {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            color: #666;
+        }
+        
+        .food-price {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #2c5f2d;
+        }
+        
+        /* 响应式设计 */
+        @media (min-width: 768px) {
+            .food-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .food-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .food-image {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <h1>聆氧</h1>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="stays.html">目的地</a>
+                <a href="activities.html">非遗体验</a>
+                <a href="#">联系我们</a>
+            </nav>
+            <button class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 特色美食内容 -->
+    <section class="food-section">
+        <div class="food-container">
+            <h2 class="food-title">特色美食品尝</h2>
+            <div class="food-grid">
+                <!-- 美食1 -->
+                <div class="food-card" onclick="window.location.href='detail.html?id=4&type=activity'">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20traditional%20local%20cuisine%20dish&image_size=square" alt="地方特色菜" class="food-image">
+                    <div class="food-content">
+                        <h3 class="food-name">地方特色菜</h3>
+                        <p class="food-description">品尝当地特色菜肴，感受地道的风味。</p>
+                        <p class="food-price">¥128/人</p>
+                    </div>
+                </div>
+                
+                <!-- 美食2 -->
+                <div class="food-card" onclick="window.location.href='detail.html?id=5&type=activity'">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20homemade%20noodles%20with%20vegetables&image_size=square" alt="手工面条" class="food-image">
+                    <div class="food-content">
+                        <h3 class="food-name">手工面条</h3>
+                        <p class="food-description">尝手工制作的面条，口感劲道，风味独特。</p>
+                        <p class="food-price">¥88/人</p>
+                    </div>
+                </div>
+                
+                <!-- 美食3 -->
+                <div class="food-card" onclick="window.location.href='detail.html?id=6&type=activity'">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20traditional%20pastry%20dessert&image_size=square" alt="传统糕点" class="food-image">
+                    <div class="food-content">
+                        <h3 class="food-name">传统糕点</h3>
+                        <p class="food-description">品尝传统工艺制作的糕点，甜而不腻。</p>
+                        <p class="food-price">¥68/人</p>
+                    </div>
+                </div>
+                
+                <!-- 美食4 -->
+                <div class="food-card" onclick="window.location.href='detail.html?id=4&type=activity'">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20traditional%20tea%20ceremony&image_size=square" alt="茶道体验" class="food-image">
+                    <div class="food-content">
+                        <h3 class="food-name">茶道体验</h3>
+                        <p class="food-description">学习传统茶道，品尝优质茶叶。</p>
+                        <p class="food-price">¥98/人</p>
+                    </div>
+                </div>
+                
+                <!-- 美食5 -->
+                <div class="food-card" onclick="window.location.href='detail.html?id=5&type=activity'">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20traditional%20wine%20tasting&image_size=square" alt="传统酿酒" class="food-image">
+                    <div class="food-content">
+                        <h3 class="food-name">传统酿酒</h3>
+                        <p class="food-description">参观传统酿酒工艺，品尝自酿美酒。</p>
+                        <p class="food-price">¥158/人</p>
+                    </div>
+                </div>
+                
+                <!-- 美食6 -->
+                <div class="food-card" onclick="window.location.href='detail.html?id=6&type=activity'">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=chinese%20traditional%20snacks%20platter&image_size=square" alt="特色小吃" class="food-image">
+                    <div class="food-content">
+                        <h3 class="food-name">特色小吃</h3>
+                        <p class="food-description">品尝当地特色小吃，感受地方风味。</p>
+                        <p class="food-price">¥78/人</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部导航栏 -->
+    <footer class="bottom-nav">
+        <div class="nav-item">
+            <a href="index.html">
+                <div class="nav-icon">🏠</div>
+                <span>首页</span>
+            </a>
+        </div>
+        <div class="nav-item">
+            <a href="stays.html">
+                <div class="nav-icon">🔍</div>
+                <span>发现</span>
+            </a>
+        </div>
+        <div class="nav-item">
+            <a href="#">
+                <div class="nav-icon">👤</div>
+                <span>我的</span>
+            </a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

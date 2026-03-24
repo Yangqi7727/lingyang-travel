@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>详情页面 - 聆氧</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="data.js"></script>
+    <style>
+        /* 详情页面样式 */
+        .detail-section {
+            padding-bottom: 6rem;
+        }
+        
+        .detail-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .detail-content {
+            padding: 2rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .detail-header {
+            margin-bottom: 2rem;
+        }
+        
+        .detail-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #2c5f2d;
+        }
+        
+        .detail-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .detail-tag {
+            display: inline-block;
+            background-color: #2c5f2d;
+            color: #f5f5dc;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+        
+        .detail-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c5f2d;
+        }
+        
+        .detail-description {
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 2rem;
+        }
+        
+        .detail-description p {
+            margin-bottom: 1rem;
+        }
+        
+        .book-button {
+            background-color: #2c5f2d;
+            color: #f5f5dc;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            max-width: 300px;
+        }
+        
+        .book-button:hover {
+            background-color: #1e461f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 4rem 1rem;
+            color: #2c5f2d;
+            font-size: 1.2rem;
+        }
+        
+        .error {
+            text-align: center;
+            padding: 4rem 1rem;
+            color: #d9534f;
+            font-size: 1.2rem;
+        }
+        
+        /* 响应式设计 */
+        @media (min-width: 768px) {
+            .detail-image {
+                height: 400px;
+            }
+            
+            .detail-content {
+                padding: 3rem 2rem;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .detail-image {
+                height: 500px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <h1>聆氧</h1>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="stays.html">目的地</a>
+                <a href="activities.html">非遗体验</a>
+                <a href="#">联系我们</a>
+            </nav>
+            <button class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 详情内容 -->
+    <section class="detail-section">
+        <div id="detailContent">
+            <div class="loading">加载中...</div>
+        </div>
+    </section>
+
+    <!-- 底部导航栏 -->
+    <footer class="bottom-nav">
+        <div class="nav-item">
+            <a href="index.html">
+                <div class="nav-icon">🏠</div>
+                <span>首页</span>
+            </a>
+        </div>
+        <div class="nav-item">
+            <a href="stays.html">
+                <div class="nav-icon">🔍</div>
+                <span>发现</span>
+            </a>
+        </div>
+        <div class="nav-item">
+            <a href="#">
+                <div class="nav-icon">👤</div>
+                <span>我的</span>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // 页面加载时处理 URL 参数并显示相应内容
+        document.addEventListener('DOMContentLoaded', function() {
+            const detailContent = document.getElementById('detailContent');
+            
+            // 获取 URL 参数
+            const urlParams = new URLSearchParams(window.location.search);
+            const id = parseInt(urlParams.get('id'));
+            const type = urlParams.get('type');
+            
+            // 验证参数
+            if (!id || !type) {
+                detailContent.innerHTML = '<div class="error">参数错误，请返回重试</div>';
+                return;
+            }
+            
+            // 根据类型获取数据
+            let item;
+            if (type === 'stay') {
+                item = staysData.find(stay => stay.id === id);
+            } else if (type === 'activity') {
+                item = activitiesData.find(activity => activity.id === id);
+            } else {
+                detailContent.innerHTML = '<div class="error">类型错误，请返回重试</div>';
+                return;
+            }
+            
+            // 检查数据是否存在
+            if (!item) {
+                detailContent.innerHTML = '<div class="error">内容不存在，请返回重试</div>';
+                return;
+            }
+            
+            // 生成详细描述（模拟长文本）
+            const generateDescription = (name) => {
+                return `
+                    <p>欢迎来到${name}，这里是一个充满特色的地方，让您能够体验到独特的文化和自然环境。</p>
+                    <p>我们致力于为您提供最优质的服务，让您在旅途中感受到家的温暖。无论是休闲度假还是文化体验，这里都能满足您的需求。</p>
+                    <p>周围环境优美，交通便利，是您出行的理想选择。我们的设施齐全，服务周到，期待您的到来。</p>
+                    <p>在这里，您可以放松身心，享受宁静的时光，也可以参与各种有趣的活动，丰富您的旅程。</p>
+                    <p>我们相信，您在这里的每一刻都将成为美好的回忆。欢迎您的光临！</p>
+                `;
+            };
+            
+            // 生成详情页面内容
+            let detailHTML;
+            if (type === 'stay') {
+                detailHTML = `
+                    <img src="${item.imageUrl}" alt="${item.name}" class="detail-image">
+                    <div class="detail-content">
+                        <div class="detail-header">
+                            <h1 class="detail-title">${item.name}</h1>
+                            <div class="detail-meta">
+                                <span class="detail-tag">民宿</span>
+                                <span class="detail-price">${item.price}</span>
+                            </div>
+                        </div>
+                        <div class="detail-description">
+                            ${generateDescription(item.name)}
+                        </div>
+                        <button class="book-button">立即预订</button>
+                    </div>
+                `;
+            } else if (type === 'activity') {
+                detailHTML = `
+                    <img src="${item.imageUrl}" alt="${item.name}" class="detail-image">
+                    <div class="detail-content">
+                        <div class="detail-header">
+                            <h1 class="detail-title">${item.name}</h1>
+                            <div class="detail-meta">
+                                <span class="detail-tag">${item.type}</span>
+                                <span class="detail-price">¥128/人</span>
+                            </div>
+                            <div class="detail-location">📍 ${item.location}</div>
+                        </div>
+                        <div class="detail-description">
+                            ${generateDescription(item.name)}
+                        </div>
+                        <button class="book-button">立即预约</button>
+                    </div>
+                `;
+            }
+            
+            // 显示详情内容
+            detailContent.innerHTML = detailHTML;
+        });
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>

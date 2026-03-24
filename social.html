@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>社交活动 - 聆氧</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 社交活动页面样式 */
+        .social-section {
+            padding: 2rem 1rem;
+            background-color: #ffffff;
+        }
+        
+        .social-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .social-title {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: #2c5f2d;
+            text-align: center;
+        }
+        
+        .social-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+        
+        .social-card {
+            background-color: #f5f5dc;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .social-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .social-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .social-content {
+            padding: 1.5rem;
+        }
+        
+        .social-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #2c5f2d;
+        }
+        
+        .social-description {
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            color: #666;
+        }
+        
+        .social-price {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #2c5f2d;
+        }
+        
+        /* 响应式设计 */
+        @media (min-width: 768px) {
+            .social-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .social-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .social-image {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <h1>聆氧</h1>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="stays.html">目的地</a>
+                <a href="activities.html">非遗体验</a>
+                <a href="#">联系我们</a>
+            </nav>
+            <button class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 社交活动内容 -->
+    <section class="social-section">
+        <div class="social-container">
+            <h2 class="social-title">社交活动</h2>
+            <div class="social-grid">
+                <!-- 社交活动1 -->
+                <div class="social-card" onclick="window.location.href='detail.html?id=4&type=activity'">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=group%20hiking%20in%20mountain&image_size=square" alt="户外徒步" class="social-image">
+                    <div class="social-content">
+                        <h3 class="social-name">户外徒步</h3>
+                        <p class="social-description">与志同道合的朋友一起徒步，欣赏自然美景。</p>
+                        <p class="social-price">¥168/人</p>
+                    </div>
+                </div>
+                
+                <!-- 社交活动2 -->
+                <div class="social-card" onclick="window.location.href='detail.html?id=5&type=activity'">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=group%20camping%20under%20stars&image_size=square" alt="星空露营" class="social-image">
+                    <div class="social-content">
+                        <h3 class="social-name">星空露营</h3>
+                        <p class="social-description">在星空下露营，分享故事，结交新朋友。</p>
+                        <p class="social-price">¥298/人</p>
+                    </div>
+                </div>
+                
+                <!-- 社交活动3 -->
+                <div class="social-card" onclick="window.location.href='detail.html?id=6&type=activity'">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=group%20yoga%20in%20nature&image_size=square" alt="户外瑜伽" class="social-image">
+                    <div class="social-content">
+                        <h3 class="social-name">户外瑜伽</h3>
+                        <p class="social-description">在自然环境中练习瑜伽，放松身心。</p>
+                        <p class="social-price">¥128/人</p>
+                    </div>
+                </div>
+                
+                <!-- 社交活动4 -->
+                <div class="social-card" onclick="window.location.href='detail.html?id=4&type=activity'">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=group%20photography%20workshop&image_size=square" alt="摄影工作坊" class="social-image">
+                    <div class="social-content">
+                        <h3 class="social-name">摄影工作坊</h3>
+                        <p class="social-description">学习摄影技巧，捕捉美丽瞬间。</p>
+                        <p class="social-price">¥188/人</p>
+                    </div>
+                </div>
+                
+                <!-- 社交活动5 -->
+                <div class="social-card" onclick="window.location.href='detail.html?id=5&type=activity'">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=group%20cooking%20class&image_size=square" alt="美食分享会" class="social-image">
+                    <div class="social-content">
+                        <h3 class="social-name">美食分享会</h3>
+                        <p class="social-description">与大家一起烹饪，分享美食，交流心得。</p>
+                        <p class="social-price">¥158/人</p>
+                    </div>
+                </div>
+                
+                <!-- 社交活动6 -->
+                <div class="social-card" onclick="window.location.href='detail.html?id=6&type=activity'">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=group%20cultural%20exchange&image_size=square" alt="文化交流会" class="social-image">
+                    <div class="social-content">
+                        <h3 class="social-name">文化交流会</h3>
+                        <p class="social-description">与来自不同地方的朋友交流文化，增进了解。</p>
+                        <p class="social-price">¥98/人</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部导航栏 -->
+    <footer class="bottom-nav">
+        <div class="nav-item">
+            <a href="index.html">
+                <div class="nav-icon">🏠</div>
+                <span>首页</span>
+            </a>
+        </div>
+        <div class="nav-item">
+            <a href="stays.html">
+                <div class="nav-icon">🔍</div>
+                <span>发现</span>
+            </a>
+        </div>
+        <div class="nav-item">
+            <a href="#">
+                <div class="nav-icon">👤</div>
+                <span>我的</span>
+            </a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

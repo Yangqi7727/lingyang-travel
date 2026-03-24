@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旅居故事 - 聆氧</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 旅居故事页面样式 */
+        .stories-section {
+            padding: 2rem 1rem;
+            background-color: #ffffff;
+        }
+        
+        .stories-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .stories-title {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: #2c5f2d;
+            text-align: center;
+        }
+        
+        /* 上传故事按钮 */
+        .upload-section {
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        
+        .upload-button {
+            background-color: #2c5f2d;
+            color: #f5f5dc;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .upload-button:hover {
+            background-color: #1e461f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* 上传表单 */
+        .upload-form {
+            background-color: #f5f5dc;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #2c5f2d;
+        }
+        
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        .form-textarea {
+            height: 150px;
+            resize: vertical;
+        }
+        
+        .form-file {
+            padding: 0.5rem;
+        }
+        
+        .form-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+        }
+        
+        .cancel-button {
+            background-color: #666;
+            color: #fff;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .cancel-button:hover {
+            background-color: #555;
+        }
+        
+        .submit-button {
+            background-color: #2c5f2d;
+            color: #f5f5dc;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .submit-button:hover {
+            background-color: #1e461f;
+        }
+        
+        /* 故事列表 */
+        .stories-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        
+        .story-card {
+            background-color: #f5f5dc;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .story-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .story-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .story-content {
+            padding: 1.5rem;
+        }
+        
+        .story-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #2c5f2d;
+        }
+        
+        .story-author {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        
+        .story-excerpt {
+            font-size: 0.95rem;
+            color: #333;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+        
+        .story-date {
+            font-size: 0.8rem;
+            color: #888;
+        }
+        
+        /* 响应式设计 */
+        @media (min-width: 768px) {
+            .stories-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .stories-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .story-image {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <h1>聆氧</h1>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="stays.html">目的地</a>
+                <a href="stories.html">旅居故事</a>
+                <a href="#">联系我们</a>
+            </nav>
+            <button class="menu-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- 旅居故事内容 -->
+    <section class="stories-section">
+        <div class="stories-container">
+            <h2 class="stories-title">旅居故事</h2>
+            
+            <!-- 上传故事按钮 -->
+            <div class="upload-section">
+                <button class="upload-button" id="uploadButton">分享我的旅居故事</button>
+            </div>
+            
+            <!-- 上传表单 -->
+            <div class="upload-form" id="uploadForm">
+                <h3 style="margin-bottom: 1.5rem; color: #2c5f2d;">上传你的旅居故事</h3>
+                <form id="storyForm">
+                    <div class="form-group">
+                        <label class="form-label" for="storyTitle">标题</label>
+                        <input type="text" class="form-input" id="storyTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="storyAuthor">作者</label>
+                        <input type="text" class="form-input" id="storyAuthor" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="storyContent">内容</label>
+                        <textarea class="form-textarea" id="storyContent" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="storyImage">图片</label>
+                        <input type="file" class="form-file" id="storyImage" accept="image/*">
+                    </div>
+                    <div class="form-buttons">
+                        <button type="button" class="cancel-button" id="cancelButton">取消</button>
+                        <button type="submit" class="submit-button">提交</button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- 故事列表 -->
+            <div class="stories-grid" id="storiesGrid">
+                <!-- 故事1 -->
+                <div class="story-card">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=travel%20story%20mountain%20view&image_size=square" alt="山间旅居" class="story-image">
+                    <div class="story-content">
+                        <h3 class="story-title">山间旅居的宁静时光</h3>
+                        <p class="story-author">作者：旅行者小明</p>
+                        <p class="story-excerpt">在山间的小木屋里，我度过了一个难忘的假期。每天清晨被鸟鸣唤醒，夜晚看着星空入睡...</p>
+                        <p class="story-date">2026-03-15</p>
+                    </div>
+                </div>
+                
+                <!-- 故事2 -->
+                <div class="story-card">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=travel%20story%20seaside%20village&image_size=square" alt="海边小镇" class="story-image">
+                    <div class="story-content">
+                        <h3 class="story-title">海边小镇的慢生活</h3>
+                        <p class="story-author">作者：海边漫步</p>
+                        <p class="story-excerpt">在这个安静的海边小镇，时间仿佛放慢了脚步。每天在沙滩上散步，品尝新鲜的海鲜...</p>
+                        <p class="story-date">2026-03-10</p>
+                    </div>
+                </div>
+                
+                <!-- 故事3 -->
+                <div class="story-card">
+                    <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=travel%20story%20ancient%20village&image_size=square" alt="古镇之旅" class="story-image">
+                    <div class="story-content">
+                        <h3 class="story-title">古镇里的文化之旅</h3>
+                        <p class="story-author">作者：文化探索者</p>
+                        <p class="story-excerpt">漫步在千年古镇的石板路上，感受历史的厚重。传统的建筑、手工艺品，让我仿佛穿越回古代...</p>
+                        <p class="story-date">2026-03-05</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 底部导航栏 -->
+    <footer class="bottom-nav">
+        <div class="nav-item">
+            <a href="index.html">
+                <div class="nav-icon">🏠</div>
+                <span>首页</span>
+            </a>
+        </div>
+        <div class="nav-item">
+            <a href="stays.html">
+                <div class="nav-icon">🔍</div>
+                <span>发现</span>
+            </a>
+        </div>
+        <div class="nav-item">
+            <a href="#">
+                <div class="nav-icon">👤</div>
+                <span>我的</span>
+            </a>
+        </div>
+    </footer>
+
+    <script>
+        // 上传表单交互
+        document.addEventListener('DOMContentLoaded', function() {
+            const uploadButton = document.getElementById('uploadButton');
+            const uploadForm = document.getElementById('uploadForm');
+            const cancelButton = document.getElementById('cancelButton');
+            const storyForm = document.getElementById('storyForm');
+            const storiesGrid = document.getElementById('storiesGrid');
+            
+            // 显示上传表单
+            uploadButton.addEventListener('click', function() {
+                uploadForm.style.display = 'block';
+            });
+            
+            // 取消上传
+            cancelButton.addEventListener('click', function() {
+                uploadForm.style.display = 'none';
+                storyForm.reset();
+            });
+            
+            // 提交表单
+            storyForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // 获取表单数据
+                const title = document.getElementById('storyTitle').value;
+                const author = document.getElementById('storyAuthor').value;
+                const content = document.getElementById('storyContent').value;
+                const imageFile = document.getElementById('storyImage').files[0];
+                
+                // 生成当前日期
+                const today = new Date();
+                const dateStr = today.getFullYear() + '-' + 
+                               String(today.getMonth() + 1).padStart(2, '0') + '-' + 
+                               String(today.getDate()).padStart(2, '0');
+                
+                // 生成图片URL（实际项目中会上传到服务器，这里使用占位图）
+                let imageUrl = 'https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=travel%20story%20placeholder&image_size=square';
+                if (imageFile) {
+                    // 在实际项目中，这里会处理文件上传
+                    // 这里只是模拟
+                    imageUrl = URL.createObjectURL(imageFile);
+                }
+                
+                // 创建新故事卡片
+                const storyCard = document.createElement('div');
+                storyCard.className = 'story-card';
+                storyCard.innerHTML = `
+                    <img src="${imageUrl}" alt="${title}" class="story-image">
+                    <div class="story-content">
+                        <h3 class="story-title">${title}</h3>
+                        <p class="story-author">作者：${author}</p>
+                        <p class="story-excerpt">${content.substring(0, 100)}${content.length > 100 ? '...' : ''}</p>
+                        <p class="story-date">${dateStr}</p>
+                    </div>
+                `;
+                
+                // 添加到故事列表顶部
+                storiesGrid.insertBefore(storyCard, storiesGrid.firstChild);
+                
+                // 隐藏表单并重置
+                uploadForm.style.display = 'none';
+                storyForm.reset();
+                
+                // 显示成功提示
+                alert('故事上传成功！');
+            });
+        });
+    </script>
+
+    <script src="script.js"></script>
+</body>
+</html>
